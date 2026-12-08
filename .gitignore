@@ -1,0 +1,6 @@
+#LETS WRITE WHAT WE DONT WANT TO PUBLISH FOR OUR PROGETTINO_HUMANITAS
+chiave_service_account/
+*.json
+.env
+__pycache__/
+.DS_Store
