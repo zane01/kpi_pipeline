@@ -4,7 +4,7 @@ Un piccolo progetto in cui ho costruito, dall'inizio alla fine, un sistema che o
 
 👉 **[Apri la dashboard](https://datastudio.google.com/s/sszeybfix7A)**
 
-![Dashboard](img/dashboard.png)
+![Dashboard](img/Funnel_di_acquisto_-_lavoretto_Humanitas.pdf)
 
 Il README è diviso in due parti: nella prima racconto che cosa fa il sistema e che cosa emerge dai dati, nella seconda come l'ho costruito.
 
