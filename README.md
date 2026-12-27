@@ -1,10 +1,10 @@
 # Monitoraggio giornaliero di un funnel di acquisto
 
-Un piccolo progetto in cui ho costruito, dall'inizio alla fine, un sistema che ogni giorno prende i dati di un sito, calcola gli indicatori del funnel di acquisto, controlla che i dati siano affidabili, aggiorna una dashboard e mi manda un resoconto su Telegram.
+Un piccolo progetto in cui ho costruito, dall'inizio alla fine, un sistema che ogni giorno prende i dati di un sito, calcola gli indicatori del funnel di acquisto, controlla che i dati siano affidabili, aggiorna una dashboard e mi manda un resoconto su Telegram. Non conoscevo i dati di navigazione dei siti web: ho costruito questo progetto per capirli, preparandomi a un colloquio.
 
 👉 **[Apri la dashboard](https://datastudio.google.com/s/sszeybfix7A)**
 
-![Dashboard](img/Funnel_di_acquisto_-_lavoretto_Humanitas.pdf)
+![Dashboard](img/dashboard.png)
 
 Il README è diviso in due parti: nella prima racconto che cosa fa il sistema e che cosa emerge dai dati, nella seconda come l'ho costruito.
 
@@ -48,7 +48,7 @@ La dashboard legge sempre lo storico, quindi si aggiorna da sola ogni volta che 
 
 Ho usato il dataset pubblico di Google con i dati GA4 del Google Merchandise Store, il negozio online di Google, dal 1° novembre 2020 al 31 gennaio 2021. Visto che sono dati storici, li uso «in replay»: la pipeline elabora un giorno alla volta, come se fosse ieri.
 
-### Possibili aspetti da menzionare
+### Che cosa ho trovato nei dati
 
 **Un buco nei dati di novembre.** Al primo caricamento i controlli hanno bloccato quasi tutto novembre. Andando a guardare, l'evento «aggiunta al carrello» dal 2 al 24 novembre era assente o quasi, mentre tutti gli altri eventi erano normali: è quello che succede quando un tag smette di funzionare. Torna regolare solo dal 26 novembre. Senza i controlli la dashboard avrebbe mostrato un crollo del carrello mai avvenuto. Per questo lo storico parte dal 26 novembre.
 
@@ -62,7 +62,7 @@ Ho usato il dataset pubblico di Google con i dati GA4 del Google Merchandise Sto
 
 ### 1. I dati su BigQuery
 
-I dati GA4 sono già su BigQuery, il data warehouse di Google, in una tabella per ogni giorno. Ho creato un mio progetto Google Cloud con un dataset (`kpi_humanitas`) che contiene la tabella dei risultati, `kpi_giornalieri`.
+I dati GA4 sono già su BigQuery, il data warehouse di Google, in una tabella per ogni giorno. Ho creato un mio progetto Google Cloud con un dataset che contiene la tabella dei risultati.
 
 ### 2. Un accesso sicuro con un account di servizio
 
